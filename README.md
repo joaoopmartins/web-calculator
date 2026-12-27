@@ -83,12 +83,17 @@ flowchart TD
 
 ```text
 web-calculator/
+├── docs/
+│   └── images/
+│       ├── calculator-dark.png
+│       └── calculator-light.png
 ├── tests/
 │   └── calculator.test.js
 ├── .gitignore
 ├── calculator.js
 ├── icon.svg
 ├── index.html
+├── LICENSE
 ├── README.md
 ├── script.js
 └── style.css
