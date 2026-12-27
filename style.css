@@ -1,0 +1,156 @@
+:root {
+    color-scheme: dark;
+
+    --panel: #3b3b3b;
+    --screen: #f2f2f2;
+    --key: #1a1a1a;
+    --key-text: #49bfff;
+    --operator: #0051ff;
+    --operator-text: #ffffff;
+    --action: #646464;
+    --action-text: #ffffff;
+    --theme: #646464;
+    --theme-text: #ffffff;
+}
+
+:root[data-theme="light"] {
+    color-scheme: light;
+
+    --panel: #ffffff;
+    --screen: #171717;
+    --key: #f1f5f9;
+    --key-text: #075985;
+    --operator: #ade1ff;
+    --operator-text: #064e75;
+    --action: #e2e8f0;
+    --action-text: #334155;
+    --theme: #ade1ff;
+    --theme-text: #064e75;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    display: grid;
+    place-items: center;
+    padding: 16px;
+    background: linear-gradient(to right, #99f5e0, #0d50a9);
+    font-family: Roboto, Arial, sans-serif;
+}
+
+.calculator {
+    width: min(100%, 275px);
+    padding: 16px 20px;
+    border-radius: 20px;
+    background: var(--panel);
+    box-shadow: 0 4px 16px #0003;
+    animation: appear 480ms ease-out;
+}
+
+.screen {
+    min-height: 62px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    margin-bottom: 12px;
+    color: var(--screen);
+    font-size: 32px;
+    overflow-wrap: anywhere;
+    text-align: right;
+}
+
+.actions,
+.keypad {
+    display: grid;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+.actions {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.keypad {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+button {
+    min-height: 40px;
+    border: 0;
+    border-radius: 16px;
+    background: var(--key);
+    color: var(--key-text);
+    font: inherit;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 150ms ease;
+}
+
+button:hover {
+    transform: scale(1.04);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+button:focus-visible {
+    outline: 3px solid #ffb000;
+    outline-offset: 2px;
+}
+
+.actions button {
+    background: var(--action);
+    color: var(--action-text);
+}
+
+.operator,
+.equals {
+    background: var(--operator);
+    color: var(--operator-text);
+}
+
+.theme-toggle {
+    width: 100%;
+    background: var(--theme);
+    color: var(--theme-text);
+    font-size: 14px;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+@keyframes appear {
+    from {
+        transform: translateY(-30px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
